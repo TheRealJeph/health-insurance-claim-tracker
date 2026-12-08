@@ -1,0 +1,38 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+node_modules/
+dist/
+
+private_media/
+
+# Environment variables and secrets
+.env.*
+!.env.example
+
+# Python
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Django
+staticfiles/
+media/
+
+# Frontend
+.next/
+coverage/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
