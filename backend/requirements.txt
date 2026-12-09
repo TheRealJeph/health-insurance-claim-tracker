@@ -6,3 +6,5 @@ psycopg[binary]>=3.2
 Pillow>=13.0,<14.0
 pypdf>=5.0,<7.0
 python-dotenv>=1.0
+gunicorn>=23.0,<24.0
+whitenoise>=6.12,<7.0
