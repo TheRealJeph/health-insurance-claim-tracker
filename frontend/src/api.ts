@@ -1,1 +1,24 @@
-import axios from 'axios';const api=axios.create({baseURL:import.meta.env.VITE_API_URL||'http://127.0.0.1:8000/api'});api.interceptors.request.use(c=>{const t=localStorage.getItem('hitc_token');if(t)c.headers.Authorization=`Token ${t}`;return c});export default api;
+
+import axios from 'axios';
+
+const apiBaseUrl =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV
+    ? 'http://127.0.0.1:8000'
+    : 'https://health-insurance-claim-api.onrender.com');
+
+const api = axios.create({
+  baseURL: `${apiBaseUrl.replace(/\/+$/, '')}/api`,
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('hitc_token');
+
+  if (token) {
+    config.headers.Authorization = `Token ${token}`;
+  }
+
+  return config;
+});
+
+export default api;
