@@ -22,9 +22,7 @@ class Command(BaseCommand):
             )
 
         if len(password) < 12:
-            raise CommandError(
-                "Admin password must contain at least 12 characters."
-            )
+            raise CommandError("Admin password must contain at least 12 characters.")
 
         user = User.objects.filter(email=email).first()
 
@@ -35,7 +33,6 @@ class Command(BaseCommand):
                 first_name=first_name,
                 last_name=last_name,
             )
-
             self.stdout.write(
                 self.style.SUCCESS(f"Administrator created: {email}")
             )
@@ -46,9 +43,9 @@ class Command(BaseCommand):
             user.is_staff = True
             user.is_superuser = True
             user.is_active = True
-        
+            user.set_password(password)
             user.save()
 
             self.stdout.write(
-                self.style.SUCCESS(f"Administrator updated: {email}")
+                self.style.SUCCESS(f"Administrator password and account updated: {email}")
             )
